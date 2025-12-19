@@ -1,0 +1,332 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+    --slime-blue: #4fc3f7;
+    --slime-dark: #061c2d;
+    --slime-glow: #8be9fd;
+    --accent: #00e5ff;
+    --text-light: #e3f6ff;
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #04121f;
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+header {
+    background: rgba(6, 28, 45, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--slime-glow);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--accent);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    position: relative;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top,
+        rgba(79,195,247,0.45),
+        rgba(4,18,31,0.95));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 0 1.5rem;
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    text-shadow: 0 0 25px var(--slime-glow);
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.hero-content button {
+    padding: 0.9rem 2.5rem;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--slime-blue));
+    color: #003344;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 25px var(--slime-glow);
+    transition: 0.3s ease;
+}
+
+.hero-content button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px var(--slime-glow);
+}
+
+/* =========================
+   FLOATING RIMURU GIF
+========================= */
+.rimuru-float {
+    width: 130px;
+    height: 130px;
+    margin: 2rem auto 0;
+    animation: float 4s ease-in-out infinite;
+}
+
+.rimuru-float img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 18px var(--slime-glow));
+}
+
+/* =========================
+   FLOAT ANIMATION
+========================= */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* =========================
+   SLIME BUBBLES
+========================= */
+.bubbles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bubbles span {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 40px;
+    background: rgba(79,195,247,0.35);
+    border-radius: 50%;
+    animation: bubble 15s infinite ease-in;
+}
+
+.bubbles span:nth-child(odd) {
+    width: 20px;
+    height: 20px;
+    animation-duration: 12s;
+}
+
+@keyframes bubble {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section h3 {
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 3rem;
+    text-shadow: 0 0 12px var(--slime-glow);
+}
+
+/* =========================
+   CARD GRID
+========================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,229,255,0.3);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 40px rgba(0,229,255,0.6);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 15px var(--slime-glow));
+}
+
+.card h4 {
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* =========================
+   SUB TITLES
+========================= */
+.sub-title {
+    text-align: center;
+    margin: 3rem 0 1.5rem;
+    color: var(--slime-blue);
+    font-size: 1.4rem;
+    text-shadow: 0 0 10px var(--slime-glow);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(6, 28, 45, 0.9);
+    font-size: 0.9rem;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 1024px) {
+    .hero-content h2 { font-size: 3rem; }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-content h2 { font-size: 2.5rem; }
+    .hero-content p { font-size: 1rem; }
+
+    .rimuru-float {
+        width: 100px;
+        height: 100px;
+    }
+
+    .card img { height: 180px; }
+}
+
+@media (max-width: 480px) {
+    .hero { height: 85vh; }
+
+    .hero-content h2 { font-size: 1.9rem; }
+    .hero-content p { font-size: 0.9rem; }
+
+    .rimuru-float {
+        width: 80px;
+        height: 80px;
+    }
+
+    .cards { grid-template-columns: 1fr; }
+
+    .card img {
+        height: 150px;
+        object-fit: contain;
+        background: rgba(0,0,0,0.2);
+    }
+}
+
+/* =========================
+   PAGE BACKGROUNDS
+========================= */
+
+body.abilities-page {
+    background:
+        linear-gradient(rgba(4,18,31,.9), rgba(4,18,31,.9)),
+        url("https://i.pinimg.com/originals/62/39/4d/62394d753859943e6a1a36443ef78795.gif");
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+
+
+
